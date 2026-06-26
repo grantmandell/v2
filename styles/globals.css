@@ -1,0 +1,105 @@
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#f5f5f3;--sur:#fff;--sur2:#efefe d;--bdr:rgba(0,0,0,.08);--bdrm:rgba(0,0,0,.14);
+  --tx:#181816;--txm:#686864;--txf:#a0a09b;
+  --new-bg:#E1F5EE;--new-tx:#085041;--warn-bg:#FAEEDA;--warn-tx:#633806;
+  --r:8px;--rl:12px
+}
+@media(prefers-color-scheme:dark){
+  :root{
+    --bg:#171715;--sur:#202020;--sur2:#282827;--bdr:rgba(255,255,255,.08);--bdrm:rgba(255,255,255,.14);
+    --tx:#efefeb;--txm:#9a9a96;--txf:#686864;
+    --new-bg:#04342C;--new-tx:#9FE1CB;--warn-bg:#412402;--warn-tx:#FAC775
+  }
+}
+html{font-size:16px;-webkit-font-smoothing:antialiased}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;background:var(--bg);color:var(--tx);min-height:100vh}
+.app{max-width:1340px;margin:0 auto;padding:1.75rem 1.5rem 4rem}
+
+/* Header */
+.hdr{margin-bottom:1.5rem}
+.hdr-top{display:flex;align-items:flex-start;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin-bottom:1.25rem}
+.hdr h1{font-size:20px;font-weight:500;letter-spacing:-.02em}
+.hdr h1 em{font-style:normal;color:var(--txm);font-weight:400}
+.hdr-sub{font-size:13px;color:var(--txm);margin-top:3px}
+.live{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:600;padding:4px 10px;border-radius:20px;background:var(--new-bg);color:var(--new-tx);letter-spacing:.04em;text-transform:uppercase}
+.live-dot{width:6px;height:6px;border-radius:50%;background:currentColor;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+
+/* State pills */
+.srow{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:1rem}
+.spill{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:500;padding:5px 11px;border-radius:20px;cursor:pointer;border:1.5px solid var(--bdrm);background:var(--sur);color:var(--txm);transition:all .1s;user-select:none}
+.spill.on{color:#fff;border-color:transparent}
+.sdot{width:6px;height:6px;border-radius:50%}
+.sct{font-size:10px;opacity:.75}
+
+/* Keyword pills */
+.krow{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:1rem;align-items:center}
+.klbl{font-size:11px;color:var(--txf);text-transform:uppercase;letter-spacing:.05em;margin-right:2px}
+.kw{font-size:11px;font-weight:500;padding:4px 10px;border-radius:20px;border:.5px solid var(--bdrm);background:var(--sur);color:var(--txm);cursor:pointer;transition:all .1s}
+.kw.on{background:var(--tx);color:var(--bg);border-color:var(--tx)}
+
+/* Controls */
+.ctrl{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:1.25rem}
+.srch{position:relative;flex:1;min-width:180px}
+.srch input{width:100%;padding:8px 12px 8px 32px;font-size:13px;border:.5px solid var(--bdrm);border-radius:var(--r);background:var(--sur);color:var(--tx);outline:none}
+.srch input:focus{border-color:var(--tx)}
+.sico{position:absolute;left:10px;top:50%;transform:translateY(-50%);color:var(--txf);pointer-events:none}
+select.sel{font-size:13px;padding:8px 10px;border:.5px solid var(--bdrm);border-radius:var(--r);background:var(--sur);color:var(--tx);outline:none;cursor:pointer}
+.btn{display:inline-flex;align-items:center;gap:6px;font-size:13px;padding:8px 13px;border:.5px solid var(--bdrm);border-radius:var(--r);background:var(--sur);color:var(--tx);cursor:pointer;white-space:nowrap;transition:background .1s}
+.btn:hover{background:var(--sur2)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn-p{background:var(--tx);color:var(--bg);border-color:var(--tx)}
+.btn-p:hover{opacity:.85;background:var(--tx)}
+
+/* Stats */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px;margin-bottom:1.25rem}
+.stat{background:var(--sur);border:.5px solid var(--bdr);border-radius:var(--r);padding:.75rem 1rem}
+.stat-l{font-size:11px;text-transform:uppercase;letter-spacing:.04em;color:var(--txm);margin-bottom:3px}
+.stat-v{font-size:22px;font-weight:500;color:var(--tx)}
+
+/* Errors */
+.errs{display:flex;flex-direction:column;gap:6px;margin-bottom:1rem}
+.err-b{background:#FCEBEB;color:#A32D2D;border-radius:var(--r);padding:8px 14px;font-size:12px}
+
+/* Table */
+.tw{border:.5px solid var(--bdr);border-radius:var(--rl);overflow:hidden;background:var(--sur)}
+table{width:100%;border-collapse:collapse;font-size:13px;table-layout:fixed}
+thead{background:var(--sur2)}
+th{padding:9px 13px;text-align:left;font-size:11px;font-weight:500;text-transform:uppercase;letter-spacing:.04em;color:var(--txm);border-bottom:.5px solid var(--bdr)}
+td{padding:11px 13px;border-bottom:.5px solid var(--bdr);vertical-align:top}
+tr:last-child td{border-bottom:none}
+tr:hover td{background:var(--sur2)}
+
+/* Cell */
+.stag{display:inline-block;font-size:11px;font-weight:600;padding:2px 8px;border-radius:20px;color:#fff;margin-bottom:4px}
+.bname{font-weight:500;font-size:13px;color:var(--tx)}
+.baddr{font-size:12px;color:var(--txm);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lid{font-size:11px;color:var(--txf);margin-top:1px}
+.cc{display:flex;flex-direction:column;gap:3px}
+.cph{font-size:13px;font-weight:500;color:var(--tx)}
+.cem{font-size:11px;color:#185FA5;word-break:break-all}
+.cno{font-size:11px;color:var(--txf);font-style:italic}
+.dv{font-size:12px;color:var(--tx);white-space:nowrap}
+.dp{display:inline-block;font-size:10px;font-weight:600;padding:2px 7px;border-radius:20px;margin-top:3px}
+.dp-new{background:var(--new-bg);color:var(--new-tx)}
+.dp-mid{background:var(--warn-bg);color:var(--warn-tx)}
+.dp-old{background:var(--sur2);color:var(--txm)}
+.ltype{font-size:12px;color:var(--tx)}
+.lstat{font-size:11px;color:var(--txf);margin-top:2px}
+
+/* States */
+.sr td{text-align:center;padding:3rem;color:var(--txm);font-size:14px}
+.sp{display:inline-block;width:15px;height:15px;border:2px solid var(--bdrm);border-top-color:var(--txm);border-radius:50%;animation:spin .65s linear infinite;vertical-align:middle;margin-right:7px}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* Footer */
+.ftr{display:flex;justify-content:space-between;align-items:center;margin-top:10px;flex-wrap:wrap;gap:8px}
+.fct{font-size:12px;color:var(--txm)}
+
+@media(max-width:760px){
+  .app{padding:1rem 1rem 3rem}
+  .hm{display:none}
+  th,td{padding:7px 9px}
+  table{font-size:12px}
+}
